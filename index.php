@@ -1,0 +1,3 @@
+<?php require 'includes/auth.php';head('Welcome',false);?>
+<div class="center"><h1 class="logo">FOODIE BOT</h1><div id="robot" class="big"></div><h2>Welcome to Foodie Bot!</h2><p>Your Smart Food Selling Assistant</p><a class="btn glow" href="login.php">START</a>
+<span class="fl" style="left:10%">🍔</span><span class="fl" style="left:80%;animation-delay:2s">🍟</span><span class="fl" style="left:30%;animation-delay:4s">🍕</span><span class="fl" style="left:60%;animation-delay:1s">🍩</span></div><div id="toast"></div><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script><script src="assets/js/script.js"></script></body></html>

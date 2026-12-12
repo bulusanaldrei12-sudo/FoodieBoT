@@ -1,0 +1,5 @@
+<?php require 'includes/auth.php';head('Profit & Revenue');$a=st();$t=st("WHERE DATE(created_at)=CURDATE()");?>
+<div class="grid"><div class="card">Total Revenue<b><?=peso($a['r'])?></b></div><div class="card">Total Capital<b><?=peso($a['c'])?></b></div><div class="card">Total Profit<b><?=peso($a['p'])?></b></div><div class="card">Today's Revenue<b><?=peso($t['r'])?></b></div><div class="card">Today's Profit<b><?=peso($t['p'])?></b></div></div>
+<button class="btn" onclick="print()">🖨 Print / Save as PDF</button> <a class="btn" href="sales-history.php?csv=1">Export Excel (CSV)</a>
+<?php foreach(['Daily'=>["DATE(created_at)",14],'Weekly'=>["CONCAT(YEAR(created_at),' wk ',WEEK(created_at,1))",12],'Monthly'=>["DATE_FORMAT(created_at,'%Y-%m')",12]] as $n=>[$g,$l]){echo"<h3>$n Report</h3>";
+tbl(array_map(fn($r)=>[$r['g'],$r['t'],$r['n'],peso($r['r']),peso($r['c']),peso($r['p'])],q("SELECT $g g,COUNT(*) t,SUM(qty) n,SUM(revenue) r,SUM(capital) c,SUM(profit) p FROM transactions GROUP BY g ORDER BY MAX(created_at) DESC LIMIT $l")),['Period','Transactions','Products Sold','Revenue','Capital','Profit']);}foot();
